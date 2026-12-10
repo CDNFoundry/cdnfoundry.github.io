@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cdnfoundry.github.io/sitemap.xml
