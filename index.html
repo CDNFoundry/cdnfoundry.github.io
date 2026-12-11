@@ -33,6 +33,8 @@
       <nav aria-label="Main">
         <a class="section-link" href="#how-it-works">How it works</a>
         <a class="section-link" href="#product">Product</a>
+        <a class="section-link" href="#features">Features</a>
+        <a class="section-link" href="#compare">Compare</a>
         <a class="section-link" href="#install">Install</a>
         <a href="https://cdnfoundry.github.io/CDNFoundry/">Docs</a>
         <a href="https://github.com/CDNFoundry/CDNFoundry"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg>GitHub</a>
@@ -393,6 +395,24 @@ python3 scripts/fleet-web.py
           <div><h3>Scanned first</h3><p>CI scans every image and publishes only after the tests and the scan pass.</p></div>
           <div><h3>Private reports</h3><p>Report a vulnerability through the <a href="https://github.com/CDNFoundry/CDNFoundry/security/advisories/new">advisory form</a>. <a href="https://cdnfoundry.github.io/CDNFoundry/security/reporting">How to report</a></p></div>
         </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="faq-title">Questions</h2>
+        </div>
+        <dl class="faq">
+          <div><dt>What is CDNFoundry?</dt><dd>CDNFoundry is an open-source, self-hosted CDN and authoritative DNS platform. You install it on servers you control, and it gives you DNS with Geo-DNS, HTTPS delivery with managed certificates, caching and purge, a WAF and rate limits, analytics and request logs, two control panels, an API, and the Fleet tool that installs and upgrades your hosts.</dd></div>
+          <div><dt>Is CDNFoundry an open-source alternative to Cloudflare or other hosted CDNs?</dt><dd>It covers the same core jobs on your own servers: authoritative DNS, HTTPS delivery, caching, a managed WAF, rate limits, browser challenges and analytics. It does not include a global network, edge compute, HTTP/3 or DNSSEC. You build the points of presence, and your traffic and logs stay on your network. <a href="https://cdnfoundry.github.io/CDNFoundry/concepts/compared-with-other-cdns">Compared with other CDNs</a></dd></div>
+          <div><dt>How many servers do I need to run my own CDN?</dt><dd>One machine with Docker to try it. A first production CDN is three hosts: one control node and two points of presence. You add hosts one at a time as you grow, and there is no single-server production install. <a href="https://cdnfoundry.github.io/CDNFoundry/deployment/choose-installation">Choose your installation</a></dd></div>
+          <div><dt>Does it include authoritative DNS and Geo-DNS?</dt><dd>Yes. DNSdist is the public DNS endpoint, in front of private PowerDNS servers that receive zones over TSIG-signed transfers. Geo-DNS answers by country or continent from a GeoIP file on each DNS node, with no outside call. <a href="https://cdnfoundry.github.io/CDNFoundry/guides/dns">DNS guide</a></dd></div>
+          <div><dt>Does it include a WAF and DDoS protection?</dt><dd>It includes a managed ModSecurity WAF with the OWASP Core Rule Set, typed firewall rules, rate limits, browser challenges, under attack mode and incident controls. These have resource limits. An attack that fills your uplink needs protection from your network provider. <a href="https://cdnfoundry.github.io/CDNFoundry/operations/security-limitations">Security limitations</a></dd></div>
+          <div><dt>Is CDNFoundry free?</dt><dd>Yes. The whole platform is licensed under Apache-2.0, with no paid edition. Your costs are your servers and the time to run them.</dd></div>
+          <div><dt>Who is CDNFoundry for?</dt><dd>ISPs, hosting providers, enterprises, and anyone who must keep traffic, logs and keys on their own network while offering CDN and DNS to their own customers.</dd></div>
+          <div><dt>What is it built with?</dt><dd>PowerDNS and DNSdist for DNS, OpenResty cells and a Go edge agent for delivery, a Laravel control plane with PostgreSQL, ClickHouse and Vector for analytics, and Grafana for dashboards and alerts. <a href="https://cdnfoundry.github.io/CDNFoundry/concepts/how-cdnfoundry-works">How CDNFoundry works</a></dd></div>
+        </dl>
       </div>
     </section>
 
