@@ -15,7 +15,8 @@ The project's home page at <https://cdnfoundry.github.io/>, served by GitHub Pag
   models; keep its facts in step with the page. `robots.txt` allows search and AI crawlers.
 - Comparison facts come from the documentation page *CDNFoundry compared with other CDNs*; vendor rows were last
   checked on 11 December 2026.
-- `fonts/`: Inter, the same typeface as the panels, under the SIL Open Font License (`fonts/LICENSE-Inter.txt`).
+- `fonts/`: Inter with optical sizing (one variable file for weight and size), the same typeface as the panels, under
+  the SIL Open Font License (`fonts/LICENSE-Inter.txt`).
 - `favicon.svg`, `logo.png`: the F mark. Keep them identical to the mark in the CDNFoundry repository.
 - `sitemap.xml`: a sitemap index naming `sitemap-home.xml` (this page and its screenshots) and the documentation
   site's own sitemap, so one submission in Search Console covers both. `robots.txt` points to it.
