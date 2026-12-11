@@ -8,8 +8,13 @@ The project's home page at <https://cdnfoundry.github.io/>, served by GitHub Pag
 - `site.css`: styles. Colors, radius and type follow the CDNFoundry design tokens used by the panels and the
   documentation (`core/resources/css/filament/shared/theme.css` in the main repository). Each token holds its light and
   dark value with `light-dark()`.
-- `site.js`: the light and dark theme switch, the tabs in "How it works", and the copy button for the install commands.
-  Without it every flow is shown in turn and the commands stay selectable.
+- `site.js`: the light and dark theme switch, the tabs in "How it works" and "How it compares", and the copy button
+  for the install commands. Without it every tab panel is shown in turn and the commands stay selectable.
+- Search: the page carries one JSON-LD graph (organization, website, software application, source code, and the FAQ).
+  Keep the FAQ structured data identical to the visible Questions section. `llms.txt` is a short summary for language
+  models; keep its facts in step with the page. `robots.txt` allows search and AI crawlers.
+- Comparison facts come from the documentation page *CDNFoundry compared with other CDNs*; vendor rows were last
+  checked on 11 December 2026.
 - `fonts/`: Inter, the same typeface as the panels, under the SIL Open Font License (`fonts/LICENSE-Inter.txt`).
 - `favicon.svg`, `logo.png`: the F mark. Keep them identical to the mark in the CDNFoundry repository.
 - `sitemap.xml`: a sitemap index naming `sitemap-home.xml` (this page and its screenshots) and the documentation
