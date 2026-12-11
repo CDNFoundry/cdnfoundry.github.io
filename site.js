@@ -98,7 +98,7 @@
 
   // Each screenshot becomes a button that opens the image for the current theme at full size in one shared modal.
   function wireShots() {
-    var figures = document.querySelectorAll('.hero-shot, .screen');
+    var figures = document.querySelectorAll('.screen');
     if (!figures.length || typeof HTMLDialogElement !== 'function') return;
     var dialog = document.createElement('dialog');
     dialog.className = 'shot-dialog';
