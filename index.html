@@ -3,60 +3,261 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CDNFoundry – Self-hosted CDN</title>
-  <meta name="description" content="Open-source, self-hosted CDN and authoritative DNS platform for infrastructure operators.">
-  <meta name="theme-color" content="#ffffff">
+  <title>CDNFoundry: open-source, self-hosted CDN and authoritative DNS</title>
+  <meta name="description" content="CDNFoundry is an open-source CDN and authoritative DNS platform you run on your own servers: DNS, HTTPS delivery, cache, WAF, analytics, panels, API and Fleet deployment.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#081f2a" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="CDNFoundry">
-  <meta property="og:description" content="An open-source, self-hosted CDN and authoritative DNS platform.">
+  <meta property="og:description" content="An open-source CDN and authoritative DNS platform you run on your own servers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cdnfoundry.github.io/">
-  <meta property="og:image" content="https://cdnfoundry.github.io/logo.png">
+  <meta property="og:image" content="https://cdnfoundry.github.io/CDNFoundry/screenshots/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://cdnfoundry.github.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>
-    * { box-sizing: border-box; }
-    body { font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #24292f; background: #fff; margin: 0; }
-    main, header, footer { max-width: 760px; margin: auto; padding: 0 24px; }
-    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 40px; padding-bottom: 30px; border-bottom: 1px solid #e1e4e8; }
-    .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 650; color: #24292f; text-decoration: none; font-size: 19px; }
-    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
-    a { color: #0f5f7a; text-underline-offset: 3px; }
-    a:hover { color: #08435a; }
-    a:focus-visible { outline: 2px solid #0f5f7a; outline-offset: 4px; }
-    main { padding-top: 38px; padding-bottom: 32px; }
-    h1 { font-size: 32px; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 18px; }
-    h2 { font-size: 20px; margin: 33px 0 10px; line-height: 1.4; }
-    p { margin: 0 0 14px; }
-    ul { padding-left: 21px; margin: 8px 0 16px; }
-    li { margin: 5px 0; }
-    footer { border-top: 1px solid #e1e4e8; padding-top: 20px; padding-bottom: 36px; font-size: 14px; color: #57606a; }
-    @media (max-width: 480px) { header { padding-top: 24px; padding-bottom: 22px; } main { padding-top: 28px; } h1 { font-size: 28px; } }
-  </style>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/theme.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CDNFoundry","applicationCategory":"NetworkingApplication","operatingSystem":"Linux","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://cdnfoundry.github.io/","downloadUrl":"https://github.com/CDNFoundry/CDNFoundry/releases","softwareHelp":"https://cdnfoundry.github.io/CDNFoundry/","image":"https://cdnfoundry.github.io/logo.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/"><img alt="" src="/favicon.svg" width="34" height="34">CDNFoundry</a>
-    <nav aria-label="Main navigation"><a href="https://github.com/CDNFoundry/CDNFoundry">GitHub</a><a href="https://cdnfoundry.github.io/CDNFoundry/">Documentation</a><a href="mailto:cdnfoundry@gmail.com">Contact</a></nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32">CDNFoundry</a>
+      <nav aria-label="Main">
+        <a class="optional" href="#how-it-works">How it works</a>
+        <a class="optional" href="#features">Features</a>
+        <a class="optional" href="#install">Install</a>
+        <a href="https://cdnfoundry.github.io/CDNFoundry/">Docs</a>
+        <a href="https://github.com/CDNFoundry/CDNFoundry">GitHub</a>
+        <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">Dark</button>
+      </nav>
+    </div>
   </header>
-  <main>
-    <h1>Build your own CDN.</h1>
-    <p>CDNFoundry is an open-source, self-hosted CDN and authoritative DNS platform. It runs on your own servers and is designed for ISPs, cloud and hosting providers, and infrastructure teams.</p>
-    <p>Deploy and manage edge nodes across your network, with a central control plane for domains, DNS, certificates, caching and security.</p>
-    <h2>Features</h2>
-    <ul>
-      <li>Authoritative DNS and Geo-DNS</li>
-      <li>Distributed HTTP and HTTPS delivery, caching and purge</li>
-      <li>Automatic TLS certificates and certificate management</li>
-      <li>WAF, firewall rules and rate limiting</li>
-      <li>Traffic analytics, request logs and Grafana dashboards</li>
-      <li>Admin and domain panels, REST API and Fleet deployment tools</li>
-    </ul>
-    <h2>Getting started</h2>
-    <p><a href="https://cdnfoundry.github.io/CDNFoundry/getting-started/try-locally">Try it locally</a> · <a href="https://cdnfoundry.github.io/CDNFoundry/deployment/">Deployment guide</a> · <a href="https://github.com/CDNFoundry/CDNFoundry/releases">Releases</a></p>
-    <p>CDNFoundry is licensed under Apache 2.0. You provide and operate the network and servers.</p>
-    <h2>Contact</h2>
-    <p>For deployment questions, technical evaluation or collaboration: <a href="mailto:cdnfoundry@gmail.com">cdnfoundry@gmail.com</a>.</p>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Run your own CDN on your own servers.</h1>
+          <p class="lede">CDNFoundry is an open-source CDN and authoritative DNS platform. You install it on hosts you
+            control, and it gives you the DNS, HTTPS delivery, cache, security and analytics that a hosted CDN sells.</p>
+          <div class="actions">
+            <a class="button primary" href="https://cdnfoundry.github.io/CDNFoundry/getting-started/try-locally">Try it on one machine</a>
+            <a class="button secondary" href="https://cdnfoundry.github.io/CDNFoundry/deployment/">Plan a production install</a>
+          </div>
+          <ul class="facts">
+            <li>Apache-2.0, the whole platform</li>
+            <li>Traffic, logs and keys stay on your network</li>
+            <li>Built for ISPs, hosting providers and infrastructure teams</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img class="shot-light" src="https://cdnfoundry.github.io/CDNFoundry/screenshots/light/app-domain-overview.png" width="1440" height="900" fetchpriority="high" alt="The domain panel showing one domain with its status and its DNS, origin, TLS, cache and security sections.">
+          <img class="shot-dark" src="https://cdnfoundry.github.io/CDNFoundry/screenshots/dark/app-domain-overview.png" width="1440" height="900" loading="lazy" alt="The domain panel showing one domain with its status and its DNS, origin, TLS, cache and security sections, in the dark theme.">
+          <figcaption>The domain panel, captured from a test install with generated data.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="how-it-works" class="sunken" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="how-title">Four paths, and only one touches the control plane</h2>
+          <p>DNS answers, HTTP requests and telemetry run on the PoPs from local state. The control plane only publishes
+            configuration, so your sites keep serving while it is down, and a bad change never replaces the last good one.</p>
+        </div>
+        <div class="flows">
+          <div class="flow">
+            <h3>A DNS query</h3>
+            <div>
+              <ol class="path" aria-label="DNS query path"><li>Resolver</li><li>DNSdist</li><li>Private PowerDNS</li><li>Answer</li></ol>
+              <p>DNSdist is the only public DNS endpoint. Geo-DNS answers come from a GeoIP file on the same host.</p>
+            </div>
+          </div>
+          <div class="flow">
+            <h3>An HTTP request</h3>
+            <div>
+              <ol class="path" aria-label="HTTP request path"><li>Client</li><li>Edge gateway</li><li>OpenResty cell</li><li>Cache or your origin</li></ol>
+              <p>The cell picks the certificate, applies the domain's security checks and request rules, and serves from cache or a validated origin.</p>
+            </div>
+          </div>
+          <div class="flow">
+            <h3>A configuration change</h3>
+            <div>
+              <ol class="path" aria-label="Configuration change path"><li>Panel or API</li><li>Laravel and PostgreSQL</li><li>Worker</li><li>Signed artifact</li><li>Edge agent</li></ol>
+              <p>Each agent checks the signature and checksum, switches in one step and reports back. A rejected artifact leaves the PoP on its last good one.</p>
+            </div>
+          </div>
+          <div class="flow">
+            <h3>Telemetry</h3>
+            <div>
+              <ol class="path" aria-label="Telemetry path"><li>Cells and DNSdist</li><li>Vector</li><li>ClickHouse</li><li>Analytics and Grafana</li></ol>
+              <p>Vector removes cookies, authorization headers, bodies and query strings. If its buffers fill, events are dropped and traffic keeps flowing.</p>
+            </div>
+          </div>
+        </div>
+        <p class="note"><a href="https://cdnfoundry.github.io/CDNFoundry/concepts/the-four-flows">Read the four flows with their diagrams</a></p>
+      </div>
+    </section>
+
+    <section id="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="tools-title">What you get</h2>
+          <p>Two panels for the people who use the CDN, and the tools that run it.</p>
+        </div>
+        <div class="tools">
+          <div class="tool">
+            <h3>Admin panel</h3>
+            <p>Run the platform: pools, PoPs, DNS, users, settings, audit, and removal of retired edges.</p>
+          </div>
+          <div class="tool">
+            <h3>Domain panel</h3>
+            <p>Your customers manage their own domains: DNS, origins, TLS, cache, security and analytics.</p>
+          </div>
+        </div>
+        <dl class="tool-list">
+          <div><dt>API</dt><dd>Automate domain and platform work with tokens scoped by the same policies as the panels.</dd></div>
+          <div><dt>Fleet CLI and Fleet web</dt><dd>Install, upgrade, back up and roll back hosts over SSH, from the command line or a local page.</dd></div>
+          <div><dt>Grafana</dt><dd>Dashboards for operations, security, support and business, with alerts and runbooks.</dd></div>
+          <div><dt>Assistant (optional)</dt><dd>Ask about the documentation, platform health or assigned domains, using a model endpoint you configure.</dd></div>
+          <div><dt>DNS runtime</dt><dd>DNSdist in front of private PowerDNS, with zones from a hidden primary over TSIG-signed transfers.</dd></div>
+          <div><dt>Edge runtime</dt><dd>Bounded OpenResty cells for HTTP and HTTPS, with cache, purge, WAF and compression.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="features" class="sunken" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="features-title">Delivery features</h2>
+        </div>
+        <div class="features">
+          <div><h3>DNS</h3><p>Authoritative records, imports and exports, and Geo-DNS answers.</p></div>
+          <div><h3>HTTPS</h3><p>Managed ACME DNS-01 and uploaded certificates, renewal, and distribution to every edge.</p></div>
+          <div><h3>Cache</h3><p>Domain policies, development mode, URL and full purges, gzip and Brotli.</p></div>
+          <div><h3>Request rules</h3><p>Redirects, URL rewrites, request and response header changes, and cache overrides.</p></div>
+          <div><h3>Security</h3><p>Firewall rules, a managed ModSecurity and OWASP CRS WAF, rate limits, browser challenges and under attack mode.</p></div>
+          <div><h3>Upload scanning</h3><p>An optional ClamAV scanner on each edge host checks uploads on the paths a domain names.</p></div>
+          <div><h3>Analytics and logs</h3><p>Response time percentiles, period comparison, cache and origin diagnosis, and request logs with CSV or NDJSON export.</p></div>
+          <div><h3>Geolocation</h3><p>Signed IPFire country and ASN data refreshed daily, with custom MMDB sources.</p></div>
+          <div><h3>Your data, your place</h3><p>Usage history and the control database can each run in the fleet or on a PostgreSQL server you operate.</p></div>
+        </div>
+        <p class="note">Application controls have resource limits. When an attack exceeds your uplink, protect it through your
+          network provider. <a href="https://cdnfoundry.github.io/CDNFoundry/operations/security-limitations">What the security features do not cover</a></p>
+      </div>
+    </section>
+
+    <section id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="screens-title">See it before you install it</h2>
+          <p>Every screen is documented with captures in both themes. These come from the same test data.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <img class="shot-light" src="https://cdnfoundry.github.io/CDNFoundry/screenshots/light/app-analytics.png" width="1440" height="900" loading="lazy" alt="Domain analytics with request and response time charts.">
+            <img class="shot-dark" src="https://cdnfoundry.github.io/CDNFoundry/screenshots/dark/app-analytics.png" width="1440" height="900" loading="lazy" alt="Domain analytics with request and response time charts, in the dark theme.">
+            <figcaption>Domain analytics. <a href="https://cdnfoundry.github.io/CDNFoundry/handbook/domain-user/">Domain User handbook</a></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://cdnfoundry.github.io/CDNFoundry/screenshots/fleet-web-rolling-upgrade.png" width="1349" height="764" loading="lazy" alt="A rolling upgrade in Fleet web, with steps for each host and a live log.">
+            <figcaption>A rolling upgrade in Fleet web. <a href="https://cdnfoundry.github.io/CDNFoundry/operations/fleet-web">Fleet web guide</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="sunken" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="compare-title">How it compares</h2>
+          <p>CDNFoundry gives you the control and the privacy. You supply the servers and build the PoPs.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">CDNFoundry</th><th scope="col">Hosted CDNs</th><th scope="col">Open-source caches</th><th scope="col">Private CDN platforms</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">DNS, panel, API, certificates and analytics in one</th><td class="us">Yes</td><td>Yes</td><td>No, caching components</td><td>A control plane; DNS and the rest vary</td></tr>
+              <tr><th scope="row">Runs on your own servers</th><td class="us">Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Source code</th><td class="us">Apache-2.0, all of it</td><td>Closed</td><td>Open source</td><td>Closed, or open core</td></tr>
+              <tr><th scope="row">Traffic and logs stay on your network</th><td class="us">Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">A global network of PoPs included</th><td class="us">No, you build the PoPs</td><td>Yes</td><td>No</td><td>No</td></tr>
+              <tr><th scope="row">Programmable edge, HTTP/3, DNSSEC</th><td class="us">No</td><td>Varies by vendor</td><td>Varies</td><td>Varies</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><a href="https://cdnfoundry.github.io/CDNFoundry/concepts/compared-with-other-cdns">The full comparison, with what CDNFoundry does not do and the sources</a></p>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap steps">
+        <div>
+          <h2 id="install-title">Install with Fleet web</h2>
+          <p class="install-lede">Fleet web runs on your own computer and installs your hosts over SSH.
+            You need Git, OpenSSH and Python 3.10 to 3.13.</p>
+          <ol>
+            <li>Clone the repository and start Fleet web.</li>
+            <li>Choose a vault passphrase, then enter your domains, release and hosts.</li>
+            <li>Review the plan and deploy a signed release with digest-pinned images.</li>
+            <li>Create the first administrator and <a href="https://cdnfoundry.github.io/CDNFoundry/deployment/verify-and-handoff">verify the install</a>.</li>
+          </ol>
+          <p>A first real CDN is three hosts: one control node and two PoPs. <a href="https://cdnfoundry.github.io/CDNFoundry/deployment/choose-installation">Choose your installation</a></p>
+        </div>
+        <pre aria-label="Commands to start Fleet web"><code>git clone https://github.com/CDNFoundry/CDNFoundry.git
+cd CDNFoundry
+python3 scripts/fleet-web.py
+<span class="c"># Windows: py scripts\fleet-web.py
+# Opens http://127.0.0.1:8765 on your machine only</span></code></pre>
+      </div>
+    </section>
+
+    <section id="trust" class="sunken" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="trust-title">Releases you can check</h2>
+        </div>
+        <div class="trust">
+          <div><h3>Signed images</h3><p>The seven release images are published to <code>ghcr.io/cdnfoundry</code>, signed, and attested with an SPDX SBOM and SLSA provenance.</p></div>
+          <div><h3>Pinned by digest</h3><p>Fleet deploys only a signed release manifest that pins every image by digest, and rolls back to the last one.</p></div>
+          <div><h3>Scanned before publishing</h3><p>CI scans every image and publishes only after the tests and the scan pass. <a href="https://cdnfoundry.github.io/CDNFoundry/operations/software-supply-chain">Verify a release</a></p></div>
+          <div><h3>Private vulnerability reports</h3><p>Report a problem through the <a href="https://github.com/CDNFoundry/CDNFoundry/security/advisories/new">advisory form</a>. <a href="https://cdnfoundry.github.io/CDNFoundry/security/reporting">How to report</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-title">Questions about a deployment?</h2>
+          <p>Open an issue for bugs and usage questions. For technical evaluation or collaboration, email the project.</p>
+        </div>
+        <div class="actions contact-actions">
+          <a class="button primary" href="mailto:cdnfoundry@gmail.com">Email cdnfoundry@gmail.com</a>
+          <a class="button secondary" href="https://github.com/CDNFoundry/CDNFoundry/issues">Open an issue</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer>CDNFoundry · <a href="https://github.com/CDNFoundry/CDNFoundry">Source code</a> · <a href="https://cdnfoundry.github.io/CDNFoundry/security/reporting">Security</a></footer>
+
+  <footer>
+    <div class="wrap">
+      <span>CDNFoundry. Apache-2.0.</span>
+      <nav aria-label="Footer">
+        <a href="https://cdnfoundry.github.io/CDNFoundry/">Documentation</a>
+        <a href="https://github.com/CDNFoundry/CDNFoundry/releases">Releases</a>
+        <a href="https://github.com/CDNFoundry/CDNFoundry">Source code</a>
+        <a href="https://cdnfoundry.github.io/CDNFoundry/security/reporting">Security</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
