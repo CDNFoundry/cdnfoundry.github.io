@@ -24,7 +24,9 @@ The project's home page at <https://cdnfoundry.github.io/>, served by GitHub Pag
   verification.
 - Analytics: both pages load the Google Tag Manager container `GTM-TVX88M45` in `<head>`. Tags, triggers and any
   Google Analytics property are managed in Tag Manager, not in this repository.
-- Screenshots are loaded from the documentation site, so they stay current with each release.
+- `screenshots/light/` and `screenshots/dark/`: copies of the documentation captures this page shows (panels, Grafana
+  NOC wall, Fleet rolling upgrade). They come from the capture specs in the main repository, never from edits by hand;
+  copy them again from `docs/public/screenshots/` when those captures change.
 
 Preview locally with `python3 -m http.server 8000` and open <http://127.0.0.1:8000/>.
 
