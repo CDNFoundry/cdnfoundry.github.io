@@ -184,13 +184,14 @@ section.canvas { background: var(--canvas); border-top: 1px solid var(--hairline
 .tool-list dt { font-weight: 600; color: var(--text-strong); }
 .tool-list dd { margin: 4px 0 0; color: var(--text-subtle); font-size: 0.9375rem; }
 
-/* Features: three groups, each a short list under an ink rule. */
-.feature-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.feature-groups h3 { font-size: 0.875rem; font-weight: 500; color: var(--text-subtle); padding-bottom: 12px; border-bottom: 1px solid var(--text-strong); }
-.feature-groups dl { margin: 0; }
-.feature-groups dl div { padding: 16px 0; border-bottom: 1px solid var(--hairline); }
-.feature-groups dt { font-weight: 600; color: var(--text-strong); }
-.feature-groups dd { margin: 4px 0 0; color: var(--text-subtle); font-size: 0.9375rem; }
+/* Features: one spec table, grouped, each row linking to its guide. */
+.spec tbody th { width: 22%; }
+.spec td.doc { width: 1%; white-space: nowrap; text-align: right; }
+.spec td.doc a { text-decoration: none; }
+.spec td.doc a:hover { text-decoration: underline; }
+.spec .group th { background: var(--canvas); color: var(--text-subtle); font-size: 0.8125rem; font-weight: 500; padding-top: 10px; padding-bottom: 10px; }
+.spec tbody:first-of-type .group th { border-top: 0; }
+.spec tbody + tbody .group th { border-top: 1px solid var(--hairline); }
 .limits { margin: 40px 0 0; padding: 16px 20px; border-radius: var(--radius-lg); background: var(--base); box-shadow: 0 0 0 1px var(--line); font-size: 0.9375rem; max-width: 52em; }
 
 /* Tables */
@@ -279,7 +280,6 @@ footer a:hover { color: var(--text-strong); text-decoration: underline; }
   .hero-shot { margin-right: -24px; }
   .flow { grid-template-columns: 1fr; }
   .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature-groups { grid-template-columns: 1fr 1fr; }
   .checks { grid-template-columns: 1fr 1fr; }
   .checks div:nth-child(3) { border-left: 0; }
   .checks div:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
@@ -292,13 +292,21 @@ footer a:hover { color: var(--text-strong); text-decoration: underline; }
   .hero { padding-top: 44px; }
   .lede { font-size: 1.0625rem; }
   section { padding: 64px 0; }
-  .facts, .panels, .tool-list, .feature-groups, .checks { grid-template-columns: 1fr; }
+  .facts, .panels, .tool-list, .checks { grid-template-columns: 1fr; }
   .facts li + li, .checks div + div { border-left: 0; border-top: 1px solid var(--hairline); }
   .path { flex-direction: column; align-items: flex-start; row-gap: 0; }
   .path li { flex-direction: column; align-items: flex-start; }
   .path li + li::before { width: 1px; height: 20px; margin: 0 0 0 18px; }
   .path li + li span::before { left: 15px; top: -8px; transform: rotate(135deg); }
   .actions .button { flex: 1 1 100%; }
+  .spec table, .spec thead, .spec tbody, .spec tr, .spec th, .spec td { display: block; width: auto !important; }
+  .spec thead { position: absolute; width: 1px !important; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .spec tr { padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
+  .spec tr.group { padding: 0; }
+  .spec tbody tr > * { padding: 0; border: 0; text-align: left; }
+  .spec .group th { padding: 10px 16px; }
+  .spec td { color: var(--text-subtle); margin-top: 2px; }
+  .spec td.doc { margin-top: 6px; text-align: left; }
   .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .setup table { min-width: 0; }
   footer nav { margin-left: 0; }

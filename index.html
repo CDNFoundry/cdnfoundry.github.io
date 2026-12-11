@@ -185,34 +185,31 @@
         <div class="intro">
           <h2 id="features-title">Features</h2>
         </div>
-        <div class="feature-groups">
-          <div>
-            <h3>Deliver</h3>
-            <dl>
-              <div><dt>DNS</dt><dd>Authoritative records, zone imports and exports, and Geo-DNS answers.</dd></div>
-              <div><dt>HTTPS</dt><dd>Managed ACME DNS-01 or uploaded certificates, with renewal and distribution to every edge.</dd></div>
-              <div><dt>Cache</dt><dd>Domain policies, development mode, URL and full purges, gzip and Brotli.</dd></div>
-              <div><dt>Request rules</dt><dd>Redirects, URL rewrites, header changes and cache overrides, with presets.</dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Protect</h3>
-            <dl>
-              <div><dt>Firewall and WAF</dt><dd>Typed firewall rules and a managed ModSecurity WAF with the OWASP Core Rule Set.</dd></div>
-              <div><dt>Rate limits and challenges</dt><dd>Sliding-window limits by address, cookie, ASN or country, browser challenges, and under attack mode.</dd></div>
-              <div><dt>Upload scanning</dt><dd>Optional and off by default: a ClamAV scanner on each edge host checks uploads on the paths a domain names.</dd></div>
-              <div><dt>Security updates</dt><dd>An administrator asks for a newer WAF or scanner in the panel; an operator deploys it with Fleet.</dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Observe</h3>
-            <dl>
-              <div><dt>Analytics</dt><dd>Response time percentiles, a previous-period comparison, and a cache and origin diagnosis.</dd></div>
-              <div><dt>Request logs</dt><dd>Search single requests with typed filters and export them as CSV or NDJSON.</dd></div>
-              <div><dt>Geolocation</dt><dd>Signed IPFire country and ASN data refreshed daily, with custom MMDB sources.</dd></div>
-              <div><dt>Data placement</dt><dd>Usage history and the control database can each run in the fleet or on a PostgreSQL server you operate.</dd></div>
-            </dl>
-          </div>
+        <div class="table-scroll spec" tabindex="0" role="region" aria-label="Features table">
+          <table>
+            <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col"><span class="visually-hidden">Documentation</span></th></tr></thead>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">Deliver</th></tr>
+              <tr><th scope="row">DNS</th><td>Authoritative records, zone imports and exports</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/dns">DNS guide</a></td></tr>
+              <tr><th scope="row">Geo-DNS</th><td>Answers by country or continent, from signed IPFire data refreshed daily on each DNS node</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/geo-dns">Geo-DNS guide</a></td></tr>
+              <tr><th scope="row">HTTPS</th><td>Managed ACME DNS-01 or uploaded certificates, renewed and sent to every edge</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/tls">TLS guide</a></td></tr>
+              <tr><th scope="row">Cache</th><td>Domain policies, development mode, URL and full purges, gzip and Brotli</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/cache">Cache guide</a></td></tr>
+              <tr><th scope="row">Request rules</th><td>Redirects, URL rewrites, header changes and cache overrides, with presets</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/request-rules">Request rules guide</a></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">Protect</th></tr>
+              <tr><th scope="row">Firewall and rate limits</th><td>Typed firewall rules, sliding-window rate limits, browser challenges and under attack mode</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security">Security guide</a></td></tr>
+              <tr><th scope="row">Managed WAF</th><td>ModSecurity with the OWASP Core Rule Set</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/managed-waf">Managed WAF guide</a></td></tr>
+              <tr><th scope="row">Upload scanning</th><td>Optional, off by default: ClamAV on each edge host checks uploads on the paths a domain names</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/upload-scanning">Upload scanning guide</a></td></tr>
+              <tr><th scope="row">Security updates</th><td>An administrator asks for a newer WAF or scanner; an operator deploys it with Fleet</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/security-updates">Security updates guide</a></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">Observe</th></tr>
+              <tr><th scope="row">Analytics</th><td>Response time percentiles, previous-period comparison, cache and origin diagnosis</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/analytics">Analytics guide</a></td></tr>
+              <tr><th scope="row">Request logs</th><td>Search single requests with typed filters; export as CSV or NDJSON</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/logs">Request logs guide</a></td></tr>
+              <tr><th scope="row">Data placement</th><td>Usage history and the control database in the fleet or on a PostgreSQL server you operate</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/remote-databases">Remote databases guide</a></td></tr>
+            </tbody>
+          </table>
         </div>
         <p class="limits">Application controls have resource limits. When an attack exceeds your uplink, protect it through your
           network provider. <a href="https://cdnfoundry.github.io/CDNFoundry/operations/security-limitations">What the security features do not cover</a></p>
