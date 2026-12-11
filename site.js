@@ -1,0 +1,105 @@
+// Loaded in <head> so the saved theme applies before the page paints. Without a saved choice the system setting decides.
+// After the page loads it wires the theme button, the flow tabs, and the copy button. Without this script every
+// flow is shown in turn and the commands stay selectable.
+(function () {
+  var root = document.documentElement;
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var saved = null;
+  try { saved = localStorage.getItem('cdnf-theme'); } catch (e) {}
+
+  function systemTheme() { return media && media.matches ? 'dark' : 'light'; }
+  function apply(theme) { root.setAttribute('data-theme', theme); }
+  apply(saved === 'light' || saved === 'dark' ? saved : systemTheme());
+
+  function wireTheme() {
+    var button = document.getElementById('theme');
+    if (!button) return;
+    function label() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      button.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      button.setAttribute('title', 'Switch to ' + next + ' theme');
+    }
+    label();
+    button.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('cdnf-theme', next); } catch (e) {}
+      label();
+    });
+    if (media && media.addEventListener) {
+      media.addEventListener('change', function () {
+        var stored = null;
+        try { stored = localStorage.getItem('cdnf-theme'); } catch (e) {}
+        if (!stored) { apply(systemTheme()); label(); }
+      });
+    }
+  }
+
+  // Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between tabs, and the panel follows.
+  function wireTabs() {
+    var list = document.querySelector('[data-tabs]');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+    if (panels.indexOf(null) !== -1) return;
+
+    function select(index, focus) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(i, false); });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+    panels.forEach(function (panel, i) {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.tabIndex = 0;
+    });
+    list.closest('[data-tabs-root]').classList.add('has-tabs');
+    list.hidden = false;
+    select(0, false);
+  }
+
+  function wireCopy() {
+    var button = document.querySelector('[data-copy]');
+    if (!button || !navigator.clipboard) return;
+    var source = document.getElementById(button.getAttribute('data-copy'));
+    var status = document.getElementById(button.getAttribute('aria-describedby'));
+    var timer = null;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      // Copy the commands only: comment lines explain them and are not meant to be pasted.
+      var text = source.textContent.split('\n').filter(function (line) { return line.trim() && line.trim().charAt(0) !== '#'; }).join('\n') + '\n';
+      navigator.clipboard.writeText(text).then(function () {
+        button.setAttribute('data-state', 'done');
+        status.textContent = 'Commands copied.';
+      }, function () {
+        status.textContent = 'Copying is blocked in this browser. Select the commands and copy them.';
+      });
+      clearTimeout(timer);
+      timer = setTimeout(function () { button.removeAttribute('data-state'); status.textContent = ''; }, 2500);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    wireTheme();
+    wireTabs();
+    wireCopy();
+  });
+})();
