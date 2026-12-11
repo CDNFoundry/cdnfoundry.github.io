@@ -157,6 +157,9 @@ code { font: 0.9em var(--code-font); }
 .fine { color: var(--text-subtle); font-size: 13px; margin-top: 14px; }
 .more { margin-top: 24px; font-size: 14px; font-weight: 500; }
 .note { margin-top: 20px; color: var(--text-subtle); font-size: 13px; max-width: 60em; }
+.note span, .note a { display: block; width: fit-content; }
+.note a { margin-top: 4px; }
+
 
 /* Tabs: underlined in ink, the same as the panels. */
 .tabs { display: flex; flex-wrap: wrap; gap: 0 22px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
@@ -203,11 +206,6 @@ tbody tr:hover > * { background: var(--elevated); }
 .table-title { font-size: 17px; letter-spacing: -0.01em; }
 .table-title + .sub { margin-bottom: 16px; }
 
-.not-for { margin-top: 36px; }
-.not-for h3 { margin-bottom: 4px; }
-.not-for ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
-.not-for li { padding: 12px 0; border-bottom: 1px solid var(--hairline); color: var(--text-subtle); font-size: 14px; }
-.not-for strong { color: var(--text-strong); font-weight: 500; }
 
 /* Install */
 .steps { list-style: none; counter-reset: step; margin: 24px 0; padding: 0; font-size: 14px; }
@@ -265,8 +263,7 @@ footer a:hover { color: var(--text-strong); }
   .cells.three { grid-template-columns: 1fr; }
   .cells.three .cell + .cell { border-left: 0; border-top: 1px solid var(--hairline); }
   .flow { grid-template-columns: 1fr; }
-  .not-for ul { grid-template-columns: 1fr 1fr; }
-  .faq-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
 }
 /* Phone */
 @media (max-width: 680px) {
@@ -281,8 +278,7 @@ footer a:hover { color: var(--text-strong); }
   .head.padded { padding: 48px var(--pad) 24px; }
   .cells.two, .cells.four { grid-template-columns: 1fr; }
   .cells > .cell + .cell { border-left: 0; border-top: 1px solid var(--hairline); }
-  .not-for ul { grid-template-columns: 1fr; }
-  .path { flex-direction: column; align-items: flex-start; row-gap: 0; }
+    .path { flex-direction: column; align-items: flex-start; row-gap: 0; }
   .path li { flex-direction: column; align-items: flex-start; }
   .path li + li::before { width: 1px; height: 16px; margin: 0 0 0 16px; }
   .path li + li span::before { left: 14px; top: -7px; transform: rotate(135deg); }

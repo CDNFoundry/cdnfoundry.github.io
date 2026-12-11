@@ -9,6 +9,7 @@
 Key facts:
 
 - License: Apache-2.0 for the whole platform. No paid edition.
+- Support: paid support from the CDNFoundry team, and community help through GitHub issues.
 - Smallest production install: three hosts (one control node and two points of presence). One machine with Docker to try it.
 - DNS: DNSdist is the only public endpoint, in front of private PowerDNS servers fed by a hidden primary over TSIG-signed transfers.
 - Delivery: bounded OpenResty cells serve HTTP/1.1, HTTP/2 and WebSocket, with cache, purge, gzip and Brotli.
@@ -18,7 +19,7 @@ Key facts:
 - Visibility: ClickHouse analytics with response time percentiles, request logs with CSV and NDJSON export, log push,
   Grafana dashboards and alerts.
 - Releases: seven signed container images at ghcr.io/cdnfoundry, with SPDX SBOMs and SLSA provenance, deployed by digest.
-- Not included: a global network (you build the PoPs), HTTP/3, DNSSEC, edge compute, bot scoring.
+- You build the PoPs in the regions you choose. Delivery is HTTP/1.1 and HTTP/2 over TCP, with WebSocket.
 - Built with: PowerDNS, DNSdist, OpenResty, Go, Laravel, PostgreSQL, ClickHouse, Vector, Grafana.
 
 ## Start here
@@ -43,4 +44,4 @@ Key facts:
 ## Contact
 
 - Issues: https://github.com/CDNFoundry/CDNFoundry/issues
-- Email: cdnfoundry@gmail.com
+- Email, for paid support and questions: cdnfoundry@gmail.com
