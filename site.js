@@ -36,9 +36,7 @@
   }
 
   // Tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between tabs, and the panel follows.
-  function wireTabs() {
-    var list = document.querySelector('[data-tabs]');
-    if (!list) return;
+  function wireTabs(list) {
     var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
     var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
     if (panels.indexOf(null) !== -1) return;
@@ -69,7 +67,8 @@
     panels.forEach(function (panel, i) {
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', tabs[i].id);
-      panel.tabIndex = 0;
+      // A panel whose content scrolls is focusable itself; otherwise the panel takes focus.
+      if (!panel.querySelector('[tabindex="0"]')) panel.tabIndex = 0;
     });
     list.closest('[data-tabs-root]').classList.add('has-tabs');
     list.hidden = false;
@@ -99,7 +98,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     wireTheme();
-    wireTabs();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), wireTabs);
     wireCopy();
   });
 })();

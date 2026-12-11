@@ -19,8 +19,8 @@
   <link rel="canonical" href="https://cdnfoundry.github.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=3">
-  <script src="/site.js?v=3"></script>
+  <link rel="stylesheet" href="/site.css?v=5">
+  <script src="/site.js?v=5"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CDNFoundry","applicationCategory":"NetworkingApplication","operatingSystem":"Linux","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://cdnfoundry.github.io/","downloadUrl":"https://github.com/CDNFoundry/CDNFoundry/releases","softwareHelp":"https://cdnfoundry.github.io/CDNFoundry/","image":"https://cdnfoundry.github.io/logo.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
@@ -184,30 +184,56 @@
       <div class="wrap">
         <div class="intro">
           <h2 id="features-title">Features</h2>
+          <p>Everything below is in the open-source release. Each row links to the guide that explains it.</p>
         </div>
         <div class="table-scroll spec" tabindex="0" role="region" aria-label="Features table">
           <table>
             <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col"><span class="visually-hidden">Documentation</span></th></tr></thead>
             <tbody>
               <tr class="group"><th scope="rowgroup" colspan="3">Deliver</th></tr>
-              <tr><th scope="row">DNS</th><td>Authoritative records, zone imports and exports</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/dns">DNS guide</a></td></tr>
+              <tr><th scope="row">Authoritative DNS</th><td>Records, zone imports and exports, and TSIG-signed transfers to every DNS node</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/dns">DNS guide</a></td></tr>
               <tr><th scope="row">Geo-DNS</th><td>Answers by country or continent, from signed IPFire data refreshed daily on each DNS node</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/geo-dns">Geo-DNS guide</a></td></tr>
-              <tr><th scope="row">HTTPS</th><td>Managed ACME DNS-01 or uploaded certificates, renewed and sent to every edge</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/tls">TLS guide</a></td></tr>
-              <tr><th scope="row">Cache</th><td>Domain policies, development mode, URL and full purges, gzip and Brotli</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/cache">Cache guide</a></td></tr>
+              <tr><th scope="row">Certificates</th><td>Managed ACME DNS-01 or uploaded certificates, renewed and sent to every edge</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/tls">TLS guide</a></td></tr>
+              <tr><th scope="row">Origins and failover</th><td>One validated origin per hostname, with a backup that each cell fails over to on its own</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/proxy-and-origins">Origins guide</a></td></tr>
+              <tr><th scope="row">Protocols</th><td>HTTP/1.1 and HTTP/2 over TCP, and WebSocket</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/concepts/compared-with-other-cdns">What is supported</a></td></tr>
+              <tr><th scope="row">Cache and purge</th><td>Domain policies, development mode, URL purge and full purge</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/cache">Cache guide</a></td></tr>
+              <tr><th scope="row">Compression</th><td>gzip and Brotli at the edge</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/compression">Compression guide</a></td></tr>
               <tr><th scope="row">Request rules</th><td>Redirects, URL rewrites, header changes and cache overrides, with presets</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/request-rules">Request rules guide</a></td></tr>
             </tbody>
             <tbody>
               <tr class="group"><th scope="rowgroup" colspan="3">Protect</th></tr>
-              <tr><th scope="row">Firewall and rate limits</th><td>Typed firewall rules, sliding-window rate limits, browser challenges and under attack mode</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security">Security guide</a></td></tr>
-              <tr><th scope="row">Managed WAF</th><td>ModSecurity with the OWASP Core Rule Set</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/managed-waf">Managed WAF guide</a></td></tr>
-              <tr><th scope="row">Upload scanning</th><td>Optional, off by default: ClamAV on each edge host checks uploads on the paths a domain names</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/upload-scanning">Upload scanning guide</a></td></tr>
-              <tr><th scope="row">Security updates</th><td>An administrator asks for a newer WAF or scanner; an operator deploys it with Fleet</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/security-updates">Security updates guide</a></td></tr>
+              <tr><th scope="row">Firewall rules</th><td>Typed conditions and actions, with IP lists of up to 10,000 addresses and networks</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#firewall-rules">Firewall rules</a></td></tr>
+              <tr><th scope="row">Managed WAF</th><td>ModSecurity with the OWASP Core Rule Set, and an attack score rules can act on</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/managed-waf">Managed WAF guide</a></td></tr>
+              <tr><th scope="row">Rate limits</th><td>Sliding windows by address, cookie, query value, ASN or country, shared across the cells of a domain</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#rate-limit-rules">Rate limits</a></td></tr>
+              <tr><th scope="row">Browser challenges</th><td>A token solved on one cell is accepted on every cell that serves the domain</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#challenge">Challenges</a></td></tr>
+              <tr><th scope="row">Under attack mode</th><td>Challenge every visitor, with the paths and methods that skip it chosen per domain</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security">Security guide</a></td></tr>
+              <tr><th scope="row">Incident controls</th><td>Seven emergency actions, such as serve from cache only or allow GET and HEAD only</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#incident-controls">Incident controls</a></td></tr>
+              <tr><th scope="row">Leaked passwords</th><td>Flags logins that use a common leaked password, for a firewall rule to act on</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#leaked-passwords">Leaked passwords</a></td></tr>
+              <tr><th scope="row">JWT validation</th><td>Checks bearer tokens on the paths you list against your public keys, with no call out</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#jwt-validation">JWT validation</a></td></tr>
+              <tr><th scope="row">API schema</th><td>Checks requests against the paths, methods and parameters of your OpenAPI 3 document</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#api-schema">API schema</a></td></tr>
+              <tr><th scope="row">Sensitive data</th><td>Logs card numbers, IBANs and keys found in responses, without changing them</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#sensitive-data-in-responses">Sensitive data</a></td></tr>
+              <tr><th scope="row">AI prompts</th><td>Scores prompts sent to your AI endpoints for known injection phrases</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#ai-prompts">AI prompts</a></td></tr>
+              <tr><th scope="row">Client-side security</th><td>Browsers report the scripts and connections your pages load</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#client-side-security">Client-side security</a></td></tr>
+              <tr><th scope="row">Upload scanning</th><td>Optional ClamAV on each edge host checks uploads on the paths a domain names</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/upload-scanning">Upload scanning guide</a></td></tr>
+              <tr><th scope="row">Platform rulesets</th><td>Administrators apply one set of rules to every domain or to a list of domains</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#platform-rulesets">Platform rulesets</a></td></tr>
             </tbody>
             <tbody>
               <tr class="group"><th scope="rowgroup" colspan="3">Observe</th></tr>
-              <tr><th scope="row">Analytics</th><td>Response time percentiles, previous-period comparison, cache and origin diagnosis</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/analytics">Analytics guide</a></td></tr>
-              <tr><th scope="row">Request logs</th><td>Search single requests with typed filters; export as CSV or NDJSON</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/logs">Request logs guide</a></td></tr>
-              <tr><th scope="row">Data placement</th><td>Usage history and the control database in the fleet or on a PostgreSQL server you operate</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/remote-databases">Remote databases guide</a></td></tr>
+              <tr><th scope="row">Analytics</th><td>Response time percentiles, a previous-period comparison, and a cache and origin diagnosis</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/analytics">Analytics guide</a></td></tr>
+              <tr><th scope="row">Request logs</th><td>Search single requests with typed filters and export them as CSV or NDJSON</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/logs">Request logs guide</a></td></tr>
+              <tr><th scope="row">Log push</th><td>Deliver a domain's logs to an endpoint you control, when an administrator allows it</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/log-push">Log push guide</a></td></tr>
+              <tr><th scope="row">Security events and alerts</th><td>What each rule did, and an alert when blocked requests pass a threshold you set</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/security#security-events">Security events</a></td></tr>
+              <tr><th scope="row">Notifications</th><td>Messages to Telegram, Discord, Slack or a webhook</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/notifications">Notifications guide</a></td></tr>
+              <tr><th scope="row">Grafana</th><td>Dashboards for operations, security, support and business, with alerts and runbooks</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/handbook/grafana">Using Grafana</a></td></tr>
+            </tbody>
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">Operate</th></tr>
+              <tr><th scope="row">Two panels</th><td>An admin panel for the platform and a domain panel for your customers</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/handbook/domain-user/">Handbooks</a></td></tr>
+              <tr><th scope="row">API</th><td>Every domain and platform task, with tokens scoped by the same policies as the panels</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/reference/api/">API reference</a></td></tr>
+              <tr><th scope="row">Fleet</th><td>Install, upgrade, back up and roll back hosts over SSH, from a CLI or a local page</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/fleet-web">Fleet web guide</a></td></tr>
+              <tr><th scope="row">High availability</th><td>A warm standby control node that you promote with one Fleet command</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/control-plane-high-availability">High availability</a></td></tr>
+              <tr><th scope="row">Data placement</th><td>Usage history and the control database in the fleet or on a PostgreSQL server you operate</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/operations/remote-databases">Remote databases</a></td></tr>
+              <tr><th scope="row">Assistant</th><td>Optional. Ask about the docs, platform health or your domains, using a model endpoint you configure</td><td class="doc"><a href="https://cdnfoundry.github.io/CDNFoundry/guides/assistant">Assistant guide</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -217,28 +243,86 @@
     </section>
 
     <section id="compare" class="canvas" aria-labelledby="compare-title">
-      <div class="wrap">
+      <div class="wrap" data-tabs-root>
         <div class="intro">
           <h2 id="compare-title">How it compares</h2>
-          <p>CDNFoundry gives you the control and the privacy. You supply the servers and build the PoPs.</p>
+          <p>CDNFoundry gives you the control and the privacy. You supply the servers and build the PoPs. Vendor facts come
+            from their public pages, checked in December 2026; prices and plans change often.</p>
         </div>
-        <div class="table-scroll compare" tabindex="0" role="region" aria-label="Comparison table">
-          <table>
-            <thead>
-              <tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">CDNFoundry</th><th scope="col">Hosted CDNs</th><th scope="col">Open-source caches</th><th scope="col">Private CDN platforms</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">DNS, panel, API, certificates and analytics in one</th><td class="us">Yes</td><td>Yes</td><td>No, caching components</td><td>A control plane; DNS and the rest vary</td></tr>
-              <tr><th scope="row">Runs on your own servers</th><td class="us">Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Source code</th><td class="us">Apache-2.0, all of it</td><td>Closed</td><td>Open source</td><td>Closed, or open core</td></tr>
-              <tr><th scope="row">Traffic and logs stay on your network</th><td class="us">Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Free to use</th><td class="us">Yes</td><td>Free plans with limits</td><td>Yes</td><td>Paid, or paid features</td></tr>
-              <tr><th scope="row">A global network of PoPs included</th><td class="us">No, you build the PoPs</td><td>Yes</td><td>No</td><td>No</td></tr>
-              <tr><th scope="row">Programmable edge, HTTP/3, DNSSEC</th><td class="us">No</td><td>Varies by vendor</td><td>Varies</td><td>Varies</td></tr>
-            </tbody>
-          </table>
+
+        <div class="flow-tabs" role="tablist" aria-label="Comparisons" data-tabs hidden>
+          <button type="button" role="tab" id="tab-glance" aria-controls="compare-glance">At a glance</button>
+          <button type="button" role="tab" id="tab-hosted" aria-controls="compare-hosted">Hosted CDNs</button>
+          <button type="button" role="tab" id="tab-selfhosted" aria-controls="compare-selfhosted">Self-hosted options</button>
         </div>
-        <p class="more"><a href="https://cdnfoundry.github.io/CDNFoundry/concepts/compared-with-other-cdns">The full comparison, with what CDNFoundry does not do and its sources</a></p>
+
+        <div class="compare-panel" id="compare-glance">
+          <h3>At a glance</h3>
+          <div class="table-scroll compare" tabindex="0" role="region" aria-label="Comparison by kind of CDN">
+            <table>
+              <thead><tr><th scope="col">Kind</th><th scope="col">Who runs the servers</th><th scope="col">Traffic and logs leave your network</th><th scope="col">DNS, panel, API and certificates</th><th scope="col">Source code</th><th scope="col">Global network included</th></tr></thead>
+              <tbody>
+                <tr class="us"><th scope="row">CDNFoundry</th><td data-label="Who runs the servers">You</td><td data-label="Traffic and logs leave your network">No</td><td data-label="DNS, panel, API and certificates">All included</td><td data-label="Source code">Apache-2.0, all of it</td><td data-label="Global network included">No, you build the PoPs</td></tr>
+                <tr><th scope="row">Hosted CDN services</th><td data-label="Who runs the servers">The vendor</td><td data-label="Traffic and logs leave your network">Yes</td><td data-label="DNS, panel, API and certificates">Included; DNS varies by vendor</td><td data-label="Source code">Closed</td><td data-label="Global network included">Yes</td></tr>
+                <tr><th scope="row">Open-source caches</th><td data-label="Who runs the servers">You</td><td data-label="Traffic and logs leave your network">No</td><td data-label="DNS, panel, API and certificates">None; you add each piece</td><td data-label="Source code">Open source</td><td data-label="Global network included">No</td></tr>
+                <tr><th scope="row">Private CDN platforms</th><td data-label="Who runs the servers">You</td><td data-label="Traffic and logs leave your network">No</td><td data-label="DNS, panel, API and certificates">A control plane; the rest varies</td><td data-label="Source code">Closed, or open core</td><td data-label="Global network included">No</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="compare-panel" id="compare-hosted">
+          <h3>Hosted CDNs</h3>
+          <p class="aside lead">None of these can be self-hosted. The vendor runs the servers and processes your traffic and logs.</p>
+          <div class="table-scroll compare" tabindex="0" role="region" aria-label="Comparison with hosted CDNs">
+            <table>
+              <thead><tr><th scope="col">Platform</th><th scope="col">Entry plan</th><th scope="col">Public pricing</th><th scope="col">WAF</th><th scope="col">Programmable edge</th></tr></thead>
+              <tbody>
+                <tr class="us"><th scope="row">CDNFoundry</th><td data-label="Entry plan">Free, on your own servers</td><td data-label="Public pricing">No fees to price</td><td data-label="WAF">Managed ModSecurity with the OWASP CRS, included</td><td data-label="Programmable edge">No</td></tr>
+                <tr><th scope="row">Cloudflare</th><td data-label="Entry plan">Free plan</td><td data-label="Public pricing">Yes, for the standard plans</td><td data-label="WAF">Limited on Free, more on paid plans</td><td data-label="Programmable edge">Yes: Workers</td></tr>
+                <tr><th scope="row">Amazon CloudFront</th><td data-label="Entry plan">Free flat-rate plan, then pay as you go</td><td data-label="Public pricing">Yes</td><td data-label="WAF">AWS WAF, bundled in the flat-rate plans</td><td data-label="Programmable edge">Yes</td></tr>
+                <tr><th scope="row">Fastly</th><td data-label="Entry plan">Free usage tier, with limits</td><td data-label="Public pricing">Partly; the WAF is sales-only</td><td data-label="WAF">Next-Gen WAF, contact sales</td><td data-label="Programmable edge">Yes: VCL and Compute</td></tr>
+                <tr><th scope="row">Akamai</th><td data-label="Entry plan">Negotiated contracts</td><td data-label="Public pricing">No public rate card</td><td data-label="WAF">Sold as a security product</td><td data-label="Programmable edge">Yes: EdgeWorkers</td></tr>
+                <tr><th scope="row">bunny.net</th><td data-label="Entry plan">Free trial, then per GB with a monthly minimum</td><td data-label="Public pricing">Yes</td><td data-label="WAF">A separate product</td><td data-label="Programmable edge">Yes</td></tr>
+                <tr><th scope="row">Gcore</th><td data-label="Entry plan">First 1 TB a month free, then pay as you go</td><td data-label="Public pricing">Yes</td><td data-label="WAF">Offered</td><td data-label="Programmable edge">Yes: FastEdge</td></tr>
+                <tr><th scope="row">Azure Front Door</th><td data-label="Entry plan">Standard from $35 a month plus usage</td><td data-label="Public pricing">Yes</td><td data-label="WAF">Custom rules on Standard; managed rules on Premium</td><td data-label="Programmable edge">Edge Actions, in preview</td></tr>
+                <tr><th scope="row">Google Cloud CDN</th><td data-label="Entry plan">Pay per use</td><td data-label="Public pricing">Yes</td><td data-label="WAF">Cloud Armor, billed separately</td><td data-label="Programmable edge">Service Extensions plugins</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="compare-panel" id="compare-selfhosted">
+          <h3>Self-hosted options</h3>
+          <div class="table-scroll compare" tabindex="0" role="region" aria-label="Comparison with self-hosted options">
+            <table>
+              <thead><tr><th scope="col">Platform</th><th scope="col">What it is</th><th scope="col">License</th><th scope="col">Authoritative DNS</th><th scope="col">Panel, API and certificates</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr class="us"><th scope="row">CDNFoundry</th><td data-label="What it is">A complete CDN and DNS platform</td><td data-label="License">Apache-2.0</td><td data-label="Authoritative DNS">Yes, with Geo-DNS</td><td data-label="Panel, API and certificates">Yes</td><td data-label="Status">Active</td></tr>
+                <tr><th scope="row">Varnish Cache</th><td data-label="What it is">An HTTP caching reverse proxy</td><td data-label="License">Two-clause BSD</td><td data-label="Authoritative DNS">No</td><td data-label="Panel, API and certificates">No</td><td data-label="Status">Active</td></tr>
+                <tr><th scope="row">Apache Traffic Server</th><td data-label="What it is">An HTTP caching proxy</td><td data-label="License">Apache-2.0</td><td data-label="Authoritative DNS">No</td><td data-label="Panel, API and certificates">No</td><td data-label="Status">Active</td></tr>
+                <tr><th scope="row">Nginx and OpenResty</th><td data-label="What it is">A web server and reverse proxy with caching</td><td data-label="License">Two-clause BSD</td><td data-label="Authoritative DNS">No</td><td data-label="Panel, API and certificates">No</td><td data-label="Status">Active</td></tr>
+                <tr><th scope="row">Apache Traffic Control</th><td data-label="What it is">A CDN control plane around caches</td><td data-label="License">Apache-2.0</td><td data-label="Authoritative DNS">Traffic Router, by DNS or redirect</td><td data-label="Panel, API and certificates">An API and a web portal</td><td data-label="Status">Discontinued in November 2025</td></tr>
+                <tr><th scope="row">OpenResty Edge</th><td data-label="What it is">A commercial private CDN platform</td><td data-label="License">Proprietary</td><td data-label="Authoritative DNS">Check the vendor</td><td data-label="Panel, API and certificates">Check the vendor</td><td data-label="Status">Active, commercial</td></tr>
+                <tr><th scope="row">CDNCA</th><td data-label="What it is">A control plane for your own CDN nodes</td><td data-label="License">AGPL-3.0, open core</td><td data-label="Authoritative DNS">Check the project</td><td data-label="Panel, API and certificates">Check the project</td><td data-label="Status">New</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="aside">Apache Traffic Control, the best-known open-source CDN control plane, moved to the Apache Attic in
+            November 2025 and is no longer developed.</p>
+        </div>
+
+        <div class="not-for">
+          <h3>Choose something else if you need</h3>
+          <ul>
+            <li><strong>A global network.</strong> You build the PoPs; there is no coverage you did not build.</li>
+            <li><strong>Protection from a saturated link.</strong> Attacks that fill your uplink need your network provider.</li>
+            <li><strong>HTTP/3 or DNSSEC.</strong> Cells serve HTTP/1.1 and HTTP/2 over TCP, and zones are not signed.</li>
+            <li><strong>Edge compute.</strong> There is no programmable edge or custom scripting.</li>
+            <li><strong>Bot scoring or an interactive CAPTCHA.</strong> Neither is built in.</li>
+            <li><strong>A vendor to call.</strong> You run it, with community support through GitHub issues.</li>
+          </ul>
+        </div>
+
+        <p class="more"><a href="https://cdnfoundry.github.io/CDNFoundry/concepts/compared-with-other-cdns">The full comparison, with its sources</a></p>
       </div>
     </section>
 
@@ -312,7 +396,7 @@ python3 scripts/fleet-web.py
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
+    <section id="contact" class="canvas" aria-labelledby="contact-title">
       <div class="wrap closing">
         <div>
           <h2 id="contact-title">Contact</h2>

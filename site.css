@@ -201,9 +201,21 @@ th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--ha
 thead th { background: var(--elevated); color: var(--text-strong); font-weight: 600; font-size: 0.875rem; }
 tbody th { color: var(--text-strong); font-weight: 500; }
 tbody tr:last-child > * { border-bottom: 0; }
-.compare table { min-width: 820px; }
-.compare tbody th { width: 30%; }
-.compare .us { color: var(--text-strong); font-weight: 600; background: var(--tint); }
+.compare table { min-width: 760px; }
+.compare tbody th { width: 18%; }
+.compare tr.us > * { background: var(--tint); color: var(--text-strong); font-weight: 600; }
+.compare-panel[hidden] { display: none; }
+.compare-panel > h3 { font-size: 1.125rem; margin-bottom: 16px; }
+.compare-panel + .compare-panel { margin-top: 48px; }
+.has-tabs .compare-panel + .compare-panel { margin-top: 0; }
+.has-tabs .compare-panel > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.aside { color: var(--text-subtle); font-size: 0.9375rem; margin: 16px 0 0; max-width: 52em; }
+.aside.lead { margin: 0 0 16px; }
+.not-for { margin-top: 48px; }
+.not-for h3 { font-size: 1.125rem; margin-bottom: 12px; }
+.not-for ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.not-for li { padding: 12px 0; border-top: 1px solid var(--hairline); color: var(--text-subtle); font-size: 0.9375rem; }
+.not-for strong { color: var(--text-strong); font-weight: 600; }
 .setup table { min-width: 560px; }
 .setup .num { white-space: nowrap; }
 
@@ -251,6 +263,12 @@ tbody tr:last-child > * { border-bottom: 0; }
 .checks div + div { border-left: 1px solid var(--hairline); }
 .checks p { color: var(--text-subtle); font-size: 0.9375rem; margin: 8px 0 0; }
 
+/* Questions: two columns of short answers. */
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.faq div { padding: 20px 0; border-top: 1px solid var(--hairline); }
+.faq dt { font-weight: 600; color: var(--text-strong); }
+.faq dd { margin: 6px 0 0; color: var(--text-subtle); font-size: 0.9375rem; }
+
 /* Support and contact */
 .closing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
 .closing h2 { font-size: 1.375rem; }
@@ -292,13 +310,23 @@ footer a:hover { color: var(--text-strong); text-decoration: underline; }
   .hero { padding-top: 44px; }
   .lede { font-size: 1.0625rem; }
   section { padding: 64px 0; }
-  .facts, .panels, .tool-list, .checks { grid-template-columns: 1fr; }
+  .facts, .panels, .tool-list, .checks, .not-for ul, .faq { grid-template-columns: 1fr; }
   .facts li + li, .checks div + div { border-left: 0; border-top: 1px solid var(--hairline); }
   .path { flex-direction: column; align-items: flex-start; row-gap: 0; }
   .path li { flex-direction: column; align-items: flex-start; }
   .path li + li::before { width: 1px; height: 20px; margin: 0 0 0 18px; }
   .path li + li span::before { left: 15px; top: -8px; transform: rotate(135deg); }
   .actions .button { flex: 1 1 100%; }
+  .compare table { min-width: 0; }
+  .compare table, .compare thead, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto !important; }
+  .compare thead { position: absolute; width: 1px !important; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare tr { padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
+  .compare tbody tr:last-child { border-bottom: 0; }
+  .compare tbody tr > * { padding: 2px 0; border: 0; }
+  .compare tbody th { font-weight: 600; padding-bottom: 6px; }
+  .compare td { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; }
+  .compare td::before { content: attr(data-label); color: var(--text-subtle); font-weight: 400; }
+  .compare tr.us { background: var(--tint); }
   .spec table, .spec thead, .spec tbody, .spec tr, .spec th, .spec td { display: block; width: auto !important; }
   .spec thead { position: absolute; width: 1px !important; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .spec tr { padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
