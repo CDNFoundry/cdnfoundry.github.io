@@ -22,6 +22,8 @@ The project's home page at <https://cdnfoundry.github.io/>, served by GitHub Pag
   site's own sitemap, so one submission in Search Console covers both. `robots.txt` points to it.
 - `googlea6faeff50c227aa6.html`: the Google Search Console ownership file. Keep it, or the property loses
   verification.
+- Analytics: both pages load the Google Tag Manager container `GTM-TVX88M45` in `<head>`. Tags, triggers and any
+  Google Analytics property are managed in Tag Manager, not in this repository.
 - Screenshots are loaded from the documentation site, so they stay current with each release.
 
 Preview locally with `python3 -m http.server 8000` and open <http://127.0.0.1:8000/>.
