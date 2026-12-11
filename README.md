@@ -4,8 +4,18 @@ The project's home page at <https://cdnfoundry.github.io/>, served by GitHub Pag
 
 - `index.html`: the home page. Every fact on it comes from the CDNFoundry README and documentation; link to the
   documentation instead of copying long explanations.
-- `site.css`, `theme.js`: styles and the light and dark theme switch. Colors come from the F mark.
+- `404.html`: the not-found page, pointing back to the home page and the documentation.
+- `site.css`: styles. Colors, radius and type follow the CDNFoundry design tokens used by the panels and the
+  documentation (`core/resources/css/filament/shared/theme.css` in the main repository). Each token holds its light and
+  dark value with `light-dark()`.
+- `site.js`: the light and dark theme switch, the tabs in "How it works", and the copy button for the install commands.
+  Without it every flow is shown in turn and the commands stay selectable.
+- `fonts/`: Inter, the same typeface as the panels, under the SIL Open Font License (`fonts/LICENSE-Inter.txt`).
 - `favicon.svg`, `logo.png`: the F mark. Keep them identical to the mark in the CDNFoundry repository.
+- `sitemap.xml`: a sitemap index naming `sitemap-home.xml` (this page and its screenshots) and the documentation
+  site's own sitemap, so one submission in Search Console covers both. `robots.txt` points to it.
+- `googlea6faeff50c227aa6.html`: the Google Search Console ownership file. Keep it, or the property loses
+  verification.
 - Screenshots are loaded from the documentation site, so they stay current with each release.
 
 Preview locally with `python3 -m http.server 8000` and open <http://127.0.0.1:8000/>.
