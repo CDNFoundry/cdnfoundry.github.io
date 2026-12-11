@@ -120,7 +120,8 @@ code { font: 0.9em var(--code-font); }
 
 /* Hero: centered copy, then the product screen as the focal point, cropped by the section edge. */
 .hero { padding: 72px var(--pad) 0; text-align: center; background: linear-gradient(var(--base), var(--elevated)); overflow: hidden; }
-.hero h1 { max-width: 24ch; margin: 0 auto; }
+.hero h1 { max-width: none; margin: 0 auto; text-align: center; }
+.hero h1 span { display: block; }
 .lede { text-wrap: balance; max-width: 38em; margin: 16px auto 0; font-size: 17px; line-height: 1.55; color: var(--text-subtle); }
 .hero-shot { margin: 48px auto 0; max-width: 1040px; max-height: 520px; overflow: hidden; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px var(--shadow-drop); background: var(--base); }
 .hero.missing { padding-bottom: 96px; }
@@ -142,6 +143,7 @@ code { font: 0.9em var(--code-font); }
 .cells.four .cell { padding: 28px 28px 32px; }
 .screen img { border-radius: var(--radius-lg); box-shadow: 0 0 0 1px var(--line); background: var(--base); }
 .screen figcaption { margin-top: 16px; }
+.cell.stack { display: flex; flex-direction: column; gap: 28px; }
 
 /* Sections */
 .block { padding: 64px var(--pad); }
