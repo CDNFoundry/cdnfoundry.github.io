@@ -1,0 +1,46 @@
+# CDNFoundry
+
+> CDNFoundry is an open-source (Apache-2.0), self-hosted CDN and authoritative DNS platform. Operators install it on
+> servers they control to run DNS with Geo-DNS, HTTPS delivery with managed certificates, caching and purge, a managed
+> WAF, rate limits and browser challenges, analytics and request logs, an admin panel, a customer panel, an API, and
+> the Fleet tool that installs, upgrades, backs up and rolls back hosts. Traffic, logs and keys stay on the operator's
+> network. It is built for ISPs, hosting providers and enterprises.
+
+Key facts:
+
+- License: Apache-2.0 for the whole platform. No paid edition.
+- Smallest production install: three hosts (one control node and two points of presence). One machine with Docker to try it.
+- DNS: DNSdist is the only public endpoint, in front of private PowerDNS servers fed by a hidden primary over TSIG-signed transfers.
+- Delivery: bounded OpenResty cells serve HTTP/1.1, HTTP/2 and WebSocket, with cache, purge, gzip and Brotli.
+- Security: typed firewall rules, IP lists, managed ModSecurity with the OWASP Core Rule Set, rate limits, browser
+  challenges, under attack mode, incident controls, JWT validation, API schema checks, leaked password detection,
+  and optional ClamAV upload scanning. Application controls have limits; they do not scrub a saturated uplink.
+- Visibility: ClickHouse analytics with response time percentiles, request logs with CSV and NDJSON export, log push,
+  Grafana dashboards and alerts.
+- Releases: seven signed container images at ghcr.io/cdnfoundry, with SPDX SBOMs and SLSA provenance, deployed by digest.
+- Not included: a global network (you build the PoPs), HTTP/3, DNSSEC, edge compute, bot scoring.
+- Built with: PowerDNS, DNSdist, OpenResty, Go, Laravel, PostgreSQL, ClickHouse, Vector, Grafana.
+
+## Start here
+
+- [Website](https://cdnfoundry.github.io/): overview, comparison with other CDNs, install steps
+- [Documentation](https://cdnfoundry.github.io/CDNFoundry/): full documentation
+- [Source code](https://github.com/CDNFoundry/CDNFoundry): GitHub repository
+- [Releases](https://github.com/CDNFoundry/CDNFoundry/releases): signed releases
+
+## Documentation
+
+- [What is in CDNFoundry](https://cdnfoundry.github.io/CDNFoundry/getting-started/whats-in-the-box): every tool and who uses it
+- [Try it locally](https://cdnfoundry.github.io/CDNFoundry/getting-started/try-locally): run it on one machine
+- [Choose your installation](https://cdnfoundry.github.io/CDNFoundry/deployment/choose-installation): production options
+- [How it works in four diagrams](https://cdnfoundry.github.io/CDNFoundry/concepts/the-four-flows): DNS, HTTP, configuration and telemetry paths
+- [Compared with other CDNs](https://cdnfoundry.github.io/CDNFoundry/concepts/compared-with-other-cdns): hosted CDNs, open-source caches and private CDN platforms, with sources
+- [Security guide](https://cdnfoundry.github.io/CDNFoundry/guides/security): firewall, rate limits, challenges, incident controls
+- [Security limitations](https://cdnfoundry.github.io/CDNFoundry/operations/security-limitations): what the security features do not cover
+- [API reference](https://cdnfoundry.github.io/CDNFoundry/reference/api/): the REST API
+- [FAQ](https://cdnfoundry.github.io/CDNFoundry/getting-started/faq): common questions
+
+## Contact
+
+- Issues: https://github.com/CDNFoundry/CDNFoundry/issues
+- Email: cdnfoundry@gmail.com
