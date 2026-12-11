@@ -1,5 +1,5 @@
 // Loaded in <head> so the saved theme applies before the page paints. Without a saved choice the system setting decides.
-// After the page loads it wires the theme button, the flow tabs, and the copy button. Without this script every
+// After the page loads it wires the theme button, the screenshot modal, the flow tabs, and the copy button. Without this script every
 // flow is shown in turn and the commands stay selectable.
 (function () {
   var root = document.documentElement;
@@ -96,8 +96,52 @@
     });
   }
 
+  // Each screenshot becomes a button that opens the image for the current theme at full size in one shared modal.
+  function wireShots() {
+    var figures = document.querySelectorAll('.hero-shot, .screen');
+    if (!figures.length || typeof HTMLDialogElement !== 'function') return;
+    var dialog = document.createElement('dialog');
+    dialog.className = 'shot-dialog';
+    dialog.innerHTML = '<div class="shot-dialog-bar"><span class="shot-dialog-title"></span>' +
+      '<button type="button" class="button secondary small">Close</button></div><img alt="">';
+    document.body.appendChild(dialog);
+    var title = dialog.querySelector('.shot-dialog-title');
+    var image = dialog.querySelector('img');
+    dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+    // A click on the backdrop lands on the dialog element itself, not on its content.
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+
+    Array.prototype.forEach.call(figures, function (figure) {
+      var light = figure.querySelector('.shot-light');
+      var dark = figure.querySelector('.shot-dark');
+      if (!light || !dark) return;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'shot-open';
+      light.parentNode.insertBefore(button, light);
+      button.appendChild(light);
+      button.appendChild(dark);
+      var hint = document.createElement('span');
+      hint.className = 'visually-hidden';
+      hint.textContent = 'Open the full-size image';
+      button.appendChild(hint);
+      var heading = figure.querySelector('figcaption h3');
+      button.addEventListener('click', function () {
+        var shown = root.getAttribute('data-theme') === 'dark' ? dark : light;
+        image.src = shown.currentSrc || shown.src;
+        image.alt = shown.alt;
+        image.width = Number(shown.getAttribute('width'));
+        image.height = Number(shown.getAttribute('height'));
+        title.textContent = heading ? heading.textContent : light.alt;
+        dialog.setAttribute('aria-label', light.alt);
+        dialog.showModal();
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     wireTheme();
+    wireShots();
     Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), wireTabs);
     wireCopy();
   });

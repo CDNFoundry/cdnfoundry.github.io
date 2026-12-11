@@ -160,6 +160,15 @@ code { font: 0.9em var(--code-font); }
 .note span, .note a { display: block; width: fit-content; }
 .note a { margin-top: 4px; }
 
+/* Screenshots open full size in a modal. site.js adds the buttons, so without JavaScript the images stay plain. */
+.shot-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--radius-lg); cursor: zoom-in; }
+.shot-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.screen .shot-open:hover img { box-shadow: 0 0 0 1px var(--link); }
+.shot-dialog { width: fit-content; max-width: 96vw; max-height: 94vh; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--base); color: var(--text-strong); box-shadow: 0 0 0 1px var(--line), 0 24px 48px rgb(0 0 0 / 0.35); overflow: auto; }
+.shot-dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+.shot-dialog-bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px; background: var(--base); border-bottom: 1px solid var(--line); }
+.shot-dialog-title { font-size: 14px; color: var(--text-subtle); }
+.shot-dialog img { display: block; max-width: none; }
 
 /* Tabs: underlined in ink, the same as the panels. */
 .tabs { display: flex; flex-wrap: wrap; gap: 0 22px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
