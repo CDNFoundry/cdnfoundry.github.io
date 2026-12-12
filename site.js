@@ -1,5 +1,5 @@
 // Loaded in <head> so the saved theme applies before the page paints. Without a saved choice the system setting decides.
-// After the page loads it wires the theme button, the screenshot modal, the flow tabs, and the copy button. Without this script every
+// After the page loads it wires the theme button, the hero video, the screenshot modal, the flow tabs, and the copy button. Without this script every
 // flow is shown in turn and the commands stay selectable.
 (function () {
   var root = document.documentElement;
@@ -96,7 +96,31 @@
     });
   }
 
-  // Each screenshot becomes a button that opens the image for the current theme at full size in one shared modal.
+  function wireOverview() {
+    var trigger = document.querySelector('.hero-play');
+    var dialog = document.getElementById('overview');
+    if (!trigger || !dialog || !dialog.showModal) return;
+    var video = dialog.querySelector('video');
+    var captions = video.querySelector('track');
+    trigger.hidden = false;
+    trigger.addEventListener('click', function () {
+      dialog.showModal();
+      // Keep the video and captions off the network until the visitor presses play.
+      captions.src = captions.dataset.src;
+      video.src = video.dataset.src;
+      video.play().catch(function () { /* Native controls remain available if playback is blocked. */ });
+    });
+    dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () {
+      video.pause();
+      video.removeAttribute('src');
+      captions.removeAttribute('src');
+      video.load();
+    });
+  }
+
+  // Each gallery screenshot becomes a button that opens the image for the current theme at full size in one shared modal.
   function wireShots() {
     var figures = document.querySelectorAll('.screen');
     if (!figures.length || typeof HTMLDialogElement !== 'function') return;
@@ -141,6 +165,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     wireTheme();
+    wireOverview();
     wireShots();
     Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), wireTabs);
     wireCopy();
