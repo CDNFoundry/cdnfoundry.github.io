@@ -163,8 +163,36 @@
     });
   }
 
+  // While a new year is celebrated, by the date of the visitor, its scene stands on the hero screenshot. The drawing and
+  // its styles load only then, and take no space in the page.
+  function wireSeason() {
+    var shot = document.querySelector('.hero-shot');
+    var button = document.getElementById('theme');
+    if (!shot || !button) return;
+    import('/season/season.js').then(function (module) {
+      var season = module.seasonOn();
+      if (!season) return;
+      module.restore();
+      var sheet = document.createElement('link');
+      sheet.rel = 'stylesheet';
+      sheet.href = '/season/season.css';
+      sheet.onload = function () {
+        fetch('/season/' + season.name + '.svg').then(function (response) { return response.ok ? response.text() : Promise.reject(); }).then(function (drawing) {
+          var place = document.createElement('div');
+          place.className = 'season-place';
+          place.appendChild(module.banner(season, drawing));
+          shot.before(place);
+          button.before(module.toggle('icon-button'));
+          document.body.appendChild(module.fall(season));
+        }).catch(function () { /* the page is complete without it */ });
+      };
+      document.head.appendChild(sheet);
+    }).catch(function () { /* the page is complete without it */ });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     wireTheme();
+    wireSeason();
     wireOverview();
     wireShots();
     Array.prototype.forEach.call(document.querySelectorAll('[data-tabs]'), wireTabs);

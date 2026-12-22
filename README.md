@@ -17,6 +17,8 @@ The project's home page at <https://cdnfoundry.github.io/>, served by GitHub Pag
   checked on 11 December 2026.
 - `fonts/`: Inter with optical sizing (one variable file for weight and size), the same typeface as the panels, under
   the SIL Open Font License (`fonts/LICENSE-Inter.txt`).
+- `season/`: decoration for a few days of the year. Copied from `core/resources/season/` in the main repository; copy it
+  again when that folder changes.
 - `favicon.svg`, `logo.png`: the F mark. Keep them identical to the mark in the CDNFoundry repository.
 - `sitemap.xml`: a sitemap index naming `sitemap-home.xml` (this page and its screenshots) and the documentation
   site's own sitemap, so one submission in Search Console covers both. `robots.txt` points to it.
